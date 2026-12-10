@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeHer – Women's Safety App</title>
+  <meta name="description" content="SafeHer: one-tap SOS, live location sharing and emergency contacts." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🛡️ SafeHer</h1>
+    <p class="tagline">One tap to tell the people you trust where you are.</p>
+  </header>
+
+  <main>
+    <!-- 1. SOS -->
+    <section class="card sos-card">
+      <button id="sosBtn" class="sos-btn" aria-label="Send SOS">SOS</button>
+      <p id="status" class="status">Press SOS to send your location to your emergency contacts.</p>
+      <div id="sendLinks" class="send-links"></div>
+    </section>
+
+    <!-- 2. Location -->
+    <section class="card">
+      <h2>📍 My location</h2>
+      <p id="coords" class="muted">Location not loaded yet.</p>
+      <div class="row">
+        <button id="locateBtn" class="btn">Show my location</button>
+        <button id="shareBtn" class="btn btn-outline">Share location</button>
+      </div>
+      <iframe id="map" class="map hidden" title="Map of my location" loading="lazy"></iframe>
+    </section>
+
+    <!-- 3. Emergency contacts -->
+    <section class="card">
+      <h2>👥 Emergency contacts</h2>
+      <form id="contactForm" class="contact-form">
+        <input id="nameInput" type="text" placeholder="Name (e.g. Ammu)" required />
+        <input id="phoneInput" type="tel" placeholder="Phone (e.g. 01712345678)" required />
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p id="formError" class="error"></p>
+      <ul id="contactList" class="contact-list"></ul>
+    </section>
+
+    <!-- 4. Helplines (Bangladesh) -->
+    <section class="card">
+      <h2>☎️ Helplines (Bangladesh)</h2>
+      <div class="helplines">
+        <a class="helpline" href="tel:999"><strong>999</strong><span>National Emergency</span></a>
+        <a class="helpline" href="tel:109"><strong>109</strong><span>Violence against women &amp; children</span></a>
+        <a class="helpline" href="tel:10921"><strong>10921</strong><span>Women support (Police)</span></a>
+      </div>
+    </section>
+
+    <!-- 5. SOS history -->
+    <section class="card">
+      <h2>🕒 SOS history</h2>
+      <ul id="historyList" class="history-list"></ul>
+      <button id="clearHistoryBtn" class="btn btn-small btn-outline">Clear history</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>SafeHer MVP · Data stays on your device (localStorage) · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
